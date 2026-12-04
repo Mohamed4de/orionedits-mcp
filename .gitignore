@@ -1,12 +1,15 @@
 node_modules/
 dist/
 assets/
+src/generated/
+public/packs/
+.netlify/
 *.log
 *.tgz
 .env*
 !.env.example
 .DS_Store
 __pycache__/
-# Paid packs and licence-restricted recipes are never committed or published
+# Paid packs and licence-restricted recipes are never committed or deployed
 packs/premium/
 packs/cookbook/

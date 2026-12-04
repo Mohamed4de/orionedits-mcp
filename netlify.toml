@@ -1,0 +1,14 @@
+# Netlify: static setup page + skill zips from public/, the MCP as a function at /mcp.
+[build]
+  command = "npm run build"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Skill zips are rebuilt on every deploy under the same name, so cache them briefly.
+[[headers]]
+  for = "/packs/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Access-Control-Allow-Origin = "*"

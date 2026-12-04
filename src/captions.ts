@@ -1,5 +1,5 @@
 import { spawn, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { cpSync, existsSync, statSync } from 'node:fs';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { orionHome } from './paths.js';
 
@@ -13,27 +13,7 @@ export interface CaptionStyle {
   variants: string[];
 }
 
-/** Styles drawn with Arabic-first lettering; every style can still carry Arabic text with a partner font. */
-const ARABIC_STYLES = new Set(['souk', 'zellige', 'naskh', 'ruqaa', 'neon', 'subtitle']);
-
-export function listCaptionStyles(subtleDir: string): CaptionStyle[] {
-  const dir = join(subtleDir, 'styles');
-  return readdirSync(dir)
-    .filter((f) => f.endsWith('.json'))
-    .sort()
-    .map((f) => {
-      const s = JSON.parse(readFileSync(join(dir, f), 'utf8'));
-      return {
-        name: s.name ?? basename(f, '.json'),
-        label: s.label ?? s.name,
-        description: s.description ?? '',
-        group: s.group === 'music' ? 'music' : 'speech',
-        behind: Boolean(s.behind?.enabled),
-        arabic: ARABIC_STYLES.has(s.name) || Boolean(s.arabic),
-        variants: Object.keys(s.variants ?? {}),
-      } satisfies CaptionStyle;
-    });
-}
+export { CAPTION_STYLES } from './generated/data.js';
 
 /** Copies the bundled Subtle skill to ~/.orionedits/skills/subtle once, so renders run from a stable, writable folder. */
 export function ensureRunnableSubtle(bundled: string): string {
@@ -94,16 +74,21 @@ export interface CaptionRequest {
   model?: string;
 }
 
-export function captionArgs(req: CaptionRequest): string[] {
-  const args = [join('scripts', 'subtle.py'), resolve(req.input)];
+/** subtle.py flags for a request, without the script or the input path. */
+export function captionFlags(req: Omit<CaptionRequest, 'input'>, outPath = req.out): string[] {
+  const args: string[] = [];
   if (req.style) args.push('--style', req.style);
   if (req.lang) args.push('--lang', req.lang);
   if (req.aspect) args.push('--aspect', req.aspect);
   if (req.emphasisWords) args.push('--emphasis-words', req.emphasisWords);
-  if (req.out) args.push('--out', resolve(req.out));
+  if (outPath) args.push('--out', outPath);
   if (req.stopAfter) args.push('--stop-after', req.stopAfter);
   if (req.model) args.push('--model', req.model);
   return args;
+}
+
+export function captionArgs(req: CaptionRequest): string[] {
+  return [join('scripts', 'subtle.py'), resolve(req.input), ...captionFlags(req, req.out && resolve(req.out))];
 }
 
 /** The files subtle.py writes next to the input video. */

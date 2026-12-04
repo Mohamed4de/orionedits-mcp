@@ -1,5 +1,6 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { CATALOG, SKILL_DOCS } from './generated/data.js';
 import { assetsRoot } from './paths.js';
 
 export type Tier = 'free' | 'premium';
@@ -17,10 +18,12 @@ export interface CatalogSkill {
   pack: string | null;
   installName: string | null;
   gif: Record<string, string>;
+  video?: Record<string, string>;
   cookbook?: boolean;
 }
 
 export interface Catalog {
+  $comment?: string;
   premiumPrice: string;
   premiumStatus: 'coming-soon' | 'available';
   waitlistUrl: string;
@@ -39,8 +42,7 @@ let cached: Catalog | null = null;
 
 export function loadCatalog(): Catalog {
   if (cached) return cached;
-  const raw = JSON.parse(readFileSync(join(assetsRoot(), 'catalog', 'skills.json'), 'utf8')) as Catalog;
-  cached = { ...raw, skills: raw.skills.filter((s) => !s.cookbook || cookbookEnabled()) };
+  cached = { ...CATALOG, skills: CATALOG.skills.filter((s) => !s.cookbook || cookbookEnabled()) };
   return cached;
 }
 
@@ -55,7 +57,12 @@ export function findSkill(idOrCommand: string): CatalogSkill | undefined {
   );
 }
 
-/** Absolute folder of a skill's pack, if it ships with this install. */
+/** SKILL.md text for a free skill bundled with this server, if any. */
+export function skillDoc(skill: CatalogSkill): string | undefined {
+  return SKILL_DOCS[skill.id];
+}
+
+/** Absolute folder of a skill's pack on this computer (local mode only). */
 export function packDir(skill: CatalogSkill): string | null {
   if (!skill.pack) return null;
   const dir = join(assetsRoot(), skill.pack);

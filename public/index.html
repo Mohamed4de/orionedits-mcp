@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrionEdits MCP</title>
+<meta name="description" content="Add OrionEdits video editing skills to Claude Code, Claude Desktop, Codex or OpenCode. Free animated captions in 45 styles.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f5d90a'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0b0b0c; --surface: #131315; --surface-2: #1a1a1d;
+    --line: rgba(255,255,255,.08); --line-strong: rgba(255,255,255,.16);
+    --ink: #edebe6; --muted: #9c9890; --faint: #6b6862;
+    --accent: #f5d90a; --free: #34d399;
+    --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+    --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--accent); color: var(--bg); }
+  a { color: var(--ink); text-underline-offset: 4px; }
+  a:hover { color: var(--accent); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 56px 16px 72px; }
+  .glow { position: fixed; inset: 0 0 auto; height: 420px; pointer-events: none;
+    background: radial-gradient(600px 260px at 50% -40px, rgba(245,217,10,.16), transparent 70%); }
+  header { position: relative; text-align: center; margin-bottom: 40px; }
+  .pill { display: inline-flex; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: 999px;
+    padding: 4px 12px 4px 4px; font-size: 12px; color: var(--muted); background: rgba(255,255,255,.03); }
+  .pill b { background: var(--free); color: var(--bg); border-radius: 999px; padding: 2px 8px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font-size: clamp(36px, 7vw, 56px); line-height: 1.05; letter-spacing: -.03em; font-weight: 650; margin: 20px 0 14px; }
+  h1 em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-style: italic; padding: 0 .12em;
+    background: linear-gradient(transparent 58%, rgba(245,217,10,.85) 58%, rgba(245,217,10,.85) 92%, transparent 92%); }
+  .lede { color: var(--muted); max-width: 560px; margin: 0 auto; }
+  .url { margin: 28px auto 0; display: flex; align-items: center; gap: 8px; max-width: 560px;
+    background: #070708; border: 1px solid var(--line-strong); border-radius: 16px; padding: 8px 8px 8px 16px; }
+  .url code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font: 14px var(--mono); color: var(--accent); text-align: left; }
+  section { border: 1px solid var(--line); background: var(--surface); border-radius: 24px; padding: 22px; margin-top: 16px; }
+  h2 { font-size: 17px; font-weight: 600; margin: 0 0 4px; display: flex; gap: 10px; align-items: center; }
+  h2 .n { width: 24px; height: 24px; border-radius: 999px; background: var(--accent); color: var(--bg); font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  p { margin: 6px 0 12px; color: var(--muted); font-size: 15px; }
+  .cmd { position: relative; margin: 10px 0 0; }
+  pre { margin: 0; background: #070708; border: 1px solid var(--line); border-radius: 14px; padding: 14px 84px 14px 14px;
+    font: 13px/1.6 var(--mono); color: #e6e3dc; overflow-x: auto; white-space: pre; }
+  button.copy { position: absolute; top: 8px; right: 8px; cursor: pointer; border: 1px solid var(--line-strong); background: var(--surface-2);
+    color: var(--ink); border-radius: 10px; font: 600 12px var(--sans); padding: 6px 10px; }
+  .url button.copy { position: static; }
+  button.copy:hover { border-color: var(--accent); color: var(--accent); }
+  button.copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .label { font-size: 12px; font-weight: 600; color: var(--faint); margin-top: 14px; text-transform: uppercase; letter-spacing: .12em; }
+  .label code { font: 12px var(--mono); text-transform: none; letter-spacing: 0; color: var(--muted); margin-left: 6px; }
+  ul.try { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+  ul.try li { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 14px; color: var(--ink); background: rgba(255,255,255,.02); }
+  ul.try li span { color: var(--faint); display: block; font-size: 13px; }
+  .note { font-size: 14px; color: var(--muted); border-left: 2px solid var(--accent); padding: 2px 0 2px 12px; margin: 12px 0 0; }
+  footer { text-align: center; color: var(--faint); font-size: 13px; margin-top: 40px; }
+  @media (max-width: 480px) { section { padding: 18px; border-radius: 20px; } pre { padding-right: 14px; padding-top: 44px; } }
+  @media (prefers-reduced-motion: no-preference) { button.copy { transition: color .15s, border-color .15s; } }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<main class="wrap">
+  <header>
+    <span class="pill"><b>Free</b> 45 caption styles · English and Arabic</span>
+    <h1>OrionEdits for <em>Claude</em></h1>
+    <p class="lede">A hosted MCP server. Nothing to install: add the address below to your AI app and ask for an edit. Renders run on your own computer.</p>
+    <div class="url">
+      <code data-mcp-url>https://orionedits-mcp.netlify.app/mcp</code>
+      <button class="copy" type="button" data-copy-from="[data-mcp-url]">Copy</button>
+    </div>
+  </header>
+
+  <section aria-labelledby="claude-code">
+    <h2 id="claude-code"><span class="n">1</span>Claude Code</h2>
+    <p>Run once in a terminal, on macOS, Windows or Linux. It works in every project after that.</p>
+    <div class="cmd"><pre data-tpl>claude mcp add --transport http --scope user orionedits {URL}</pre><button class="copy" type="button">Copy</button></div>
+  </section>
+
+  <section aria-labelledby="desktop">
+    <h2 id="desktop"><span class="n">2</span>Claude Desktop or claude.ai</h2>
+    <p>Settings → Connectors → <strong style="color:var(--ink)">Add custom connector</strong>. Name it OrionEdits and paste the address above.</p>
+    <p class="note">Desktop and claude.ai can browse skills and styles, but they have no terminal, so rendering captions needs Claude Code (or another agent with a shell).</p>
+  </section>
+
+  <section aria-labelledby="others">
+    <h2 id="others"><span class="n">3</span>Codex, OpenCode and other MCP apps</h2>
+    <div class="label">Codex <code>~/.codex/config.toml</code></div>
+    <div class="cmd"><pre data-tpl>[mcp_servers.orionedits]
+url = "{URL}"</pre><button class="copy" type="button">Copy</button></div>
+    <div class="label">OpenCode <code>opencode.json</code></div>
+    <div class="cmd"><pre data-tpl>"mcp": {
+  "orionedits": { "type": "remote", "url": "{URL}" }
+}</pre><button class="copy" type="button">Copy</button></div>
+    <div class="label">Apps that only run local servers</div>
+    <div class="cmd"><pre data-tpl>npx -y mcp-remote {URL}</pre><button class="copy" type="button">Copy</button></div>
+  </section>
+
+  <section aria-labelledby="try">
+    <h2 id="try"><span class="n">4</span>Try it in a new chat</h2>
+    <ul class="try">
+      <li>List the OrionEdits skills<span>37 skills: Captions is free, the rest are Premium ($99 lifetime, opening soon)</span></li>
+      <li>Run the OrionEdits doctor<span>Checks Python 3.9+, ffmpeg and Node 18+ on your computer</span></li>
+      <li>Caption ~/Desktop/take1.mov in the karaoke style<span>Claude downloads the free skill, then renders next to your file</span></li>
+      <li>Install the OrionEdits captions skill<span>Adds /subtle to Claude Code's skills folder</span></li>
+    </ul>
+    <p class="note">This server never sees your videos. It hands Claude the exact commands, and Claude runs them on your computer after telling you what they do.</p>
+  </section>
+
+  <footer>
+    <a href="https://orionedits.com">orionedits.com</a> · captions engine: Subtle (MIT) · fonts: SIL OFL
+  </footer>
+</main>
+<script>
+  (function () {
+    var url = location.origin + '/mcp';
+    if (!/^https?:/.test(location.protocol)) url = 'https://orionedits-mcp.netlify.app/mcp';
+    document.querySelectorAll('[data-mcp-url]').forEach(function (el) { el.textContent = url; });
+    document.querySelectorAll('[data-tpl]').forEach(function (el) { el.textContent = el.textContent.split('{URL}').join(url); });
+    document.querySelectorAll('button.copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var sel = btn.getAttribute('data-copy-from');
+        var src = sel ? document.querySelector(sel) : btn.parentElement.querySelector('pre');
+        var text = src ? src.textContent : '';
+        var done = function () { var t = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = t; }, 1400); };
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done); else done();
+      });
+    });
+  })();
+</script>
+</body>
+</html>
