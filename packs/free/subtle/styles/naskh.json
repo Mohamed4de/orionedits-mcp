@@ -1,0 +1,70 @@
+{
+  "name": "naskh",
+  "label": "Naskh",
+  "description": "Quiet bilingual serif: cream Instrument Serif that blurs in a phrase at a time, the key word in gold italic. Arabic is set in classic Amiri Naskh.",
+  "font": {
+    "family": "Instrument Serif Regular",
+    "file": "InstrumentSerif-Regular.ttf",
+    "weight": 400
+  },
+  "case": "sentence",
+  "size": 5.4,
+  "wideScale": 1.25,
+  "lineHeight": 1.15,
+  "letterSpacing": 0,
+  "color": "#FFF6E6",
+  "shadow": {
+    "x": 0,
+    "y": 0.06,
+    "blur": 0.35,
+    "color": "rgba(0,0,0,0.45)"
+  },
+  "position": {
+    "y": 72,
+    "marginX": 9
+  },
+  "page": {
+    "maxWords": 7,
+    "maxCharsPerLine": 22,
+    "maxCharsPerLineWide": 40,
+    "maxLines": 2,
+    "minFrames": 20,
+    "maxFrames": 120,
+    "gapBreakMs": 450
+  },
+  "arabic": "serif",
+  "anim": {
+    "type": "recipe"
+  },
+  "recipe": {
+    "unit": "page",
+    "enter": {
+      "kind": "blur-in",
+      "frames": 8,
+      "ease": "out-cubic",
+      "distance": 0.5
+    },
+    "exit": {
+      "kind": "blur-out",
+      "frames": 5
+    },
+    "upcoming": {
+      "opacity": 1
+    },
+    "emphasis": {
+      "color": "#E9C46A",
+      "font": {
+        "family": "Instrument Serif Italic",
+        "file": "InstrumentSerif-Italic.ttf",
+        "weight": 400
+      }
+    },
+    "align": "center"
+  },
+  "behind": {
+    "enabled": false
+  },
+  "engines": [
+    "remotion"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "orionedits-mcp",
+  "version": "1.0.0",
+  "description": "OrionEdits MCP: video editing skills for Claude Code, Claude Desktop, Codex and OpenCode. Free animated captions (45 styles, English + Arabic); premium skills unlock with a lifetime licence.",
+  "type": "module",
+  "bin": {
+    "orionedits-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/bundle-assets.mjs",
+    "start": "node dist/index.js",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "sync": "node scripts/sync-from-site.mjs"
+  },
+  "license": "SEE LICENSE IN LICENSE.md",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+assets/
+*.log
+*.tgz
+.env*
+!.env.example
+.DS_Store
+__pycache__/
+# Paid packs and licence-restricted recipes are never committed or published
+packs/premium/
+packs/cookbook/

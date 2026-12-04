@@ -1,0 +1,68 @@
+{
+  "name": "neon",
+  "label": "Neon",
+  "description": "Heavy white caps with a hot-pink glow; the spoken word lights up pink and swells a touch. Night-time, club and gaming energy.",
+  "font": {
+    "family": "Montserrat Black",
+    "file": "Montserrat-Black.ttf",
+    "weight": 900
+  },
+  "case": "upper",
+  "size": 5.0,
+  "wideScale": 1.15,
+  "lineHeight": 1.08,
+  "letterSpacing": 0.01,
+  "color": "#FFFFFF",
+  "shadow": {
+    "x": 0,
+    "y": 0,
+    "blur": 0.6,
+    "color": "rgba(255,61,203,0.95)"
+  },
+  "position": {
+    "y": 64,
+    "marginX": 8
+  },
+  "page": {
+    "maxWords": 3,
+    "maxCharsPerLine": 12,
+    "maxCharsPerLineWide": 26,
+    "maxLines": 2,
+    "minFrames": 14,
+    "maxFrames": 90,
+    "gapBreakMs": 380
+  },
+  "arabic": "sans",
+  "anim": {
+    "type": "recipe"
+  },
+  "recipe": {
+    "unit": "word",
+    "enter": {
+      "kind": "scale-down",
+      "frames": 5,
+      "ease": "out-expo",
+      "distance": 0.35
+    },
+    "exit": {
+      "kind": "cut"
+    },
+    "upcoming": {
+      "opacity": 0
+    },
+    "active": {
+      "color": "#FF7AE0",
+      "scale": 1.06
+    },
+    "emphasis": {
+      "color": "#FF3DCB"
+    },
+    "align": "center"
+  },
+  "behind": {
+    "enabled": false
+  },
+  "engines": [
+    "remotion"
+  ]
+}

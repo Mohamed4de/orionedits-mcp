@@ -1,0 +1,70 @@
+{
+  "name": "souk",
+  "label": "Souk",
+  "description": "Chunky rounded caps on a saffron plate per line; each line pops in, the spoken word swells and the key word turns deep red. Arabic is set in heavy Lalezar.",
+  "font": {
+    "family": "Poppins ExtraBold",
+    "file": "Poppins-ExtraBold.ttf",
+    "weight": 800
+  },
+  "case": "upper",
+  "size": 4.6,
+  "wideScale": 1.15,
+  "lineHeight": 1.18,
+  "letterSpacing": 0,
+  "color": "#1A1208",
+  "shadow": null,
+  "position": {
+    "y": 66,
+    "marginX": 8
+  },
+  "page": {
+    "maxWords": 4,
+    "maxCharsPerLine": 14,
+    "maxCharsPerLineWide": 28,
+    "maxLines": 2,
+    "minFrames": 14,
+    "maxFrames": 90,
+    "gapBreakMs": 380
+  },
+  "arabic": "display",
+  "anim": {
+    "type": "recipe"
+  },
+  "recipe": {
+    "unit": "line",
+    "enter": {
+      "kind": "pop",
+      "frames": 6,
+      "ease": "out-back",
+      "overshoot": 1.08,
+      "stagger": 0
+    },
+    "exit": {
+      "kind": "cut"
+    },
+    "upcoming": {
+      "opacity": 1
+    },
+    "plate": {
+      "kind": "line",
+      "color": "#F2B134",
+      "radius": 0.22,
+      "padX": 0.35,
+      "padY": 0.12
+    },
+    "emphasis": {
+      "color": "#A4161A"
+    },
+    "align": "center",
+    "active": {
+      "scale": 1.06
+    }
+  },
+  "behind": {
+    "enabled": false
+  },
+  "engines": [
+    "remotion"
+  ]
+}

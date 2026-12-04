@@ -1,0 +1,69 @@
+{
+  "name": "ruqaa",
+  "label": "Ruqaa",
+  "description": "Hand-written warmth: white Caveat words that wipe in as they are spoken, the key word underlined in gold. Arabic is set in Aref Ruqaa calligraphy.",
+  "font": {
+    "family": "Caveat SemiBold",
+    "file": "Caveat-SemiBold.ttf",
+    "weight": 600
+  },
+  "case": "sentence",
+  "size": 6.4,
+  "wideScale": 1.2,
+  "lineHeight": 1.05,
+  "letterSpacing": 0,
+  "color": "#FFFFFF",
+  "shadow": {
+    "x": 0,
+    "y": 0.05,
+    "blur": 0.3,
+    "color": "rgba(0,0,0,0.5)"
+  },
+  "position": {
+    "y": 70,
+    "marginX": 8
+  },
+  "page": {
+    "maxWords": 5,
+    "maxCharsPerLine": 18,
+    "maxCharsPerLineWide": 32,
+    "maxLines": 2,
+    "minFrames": 14,
+    "maxFrames": 90,
+    "gapBreakMs": 380
+  },
+  "arabic": "script",
+  "anim": {
+    "type": "recipe"
+  },
+  "recipe": {
+    "unit": "word",
+    "enter": {
+      "kind": "wipe",
+      "frames": 7,
+      "ease": "out-cubic"
+    },
+    "exit": {
+      "kind": "fade",
+      "frames": 4
+    },
+    "upcoming": {
+      "opacity": 0
+    },
+    "emphasis": {
+      "color": "#FFD166",
+      "underline": {
+        "color": "#FFD166",
+        "thickness": 0.06,
+        "offset": 0.16
+      }
+    },
+    "align": "center"
+  },
+  "behind": {
+    "enabled": false
+  },
+  "engines": [
+    "remotion"
+  ]
+}
