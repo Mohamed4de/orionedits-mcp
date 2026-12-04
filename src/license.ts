@@ -9,8 +9,8 @@
  *
  * Where the key comes from:
  * - local server: ORIONEDITS_LICENSE_KEY
- * - hosted server: the `x-orionedits-license` request header
- *   (claude mcp add --transport http ... --header "x-orionedits-license: <key>")
+ * - hosted server: the key typed on the OAuth sign-in page (it travels inside the access token),
+ *   or an `x-orionedits-license` request header
  */
 export const PREMIUM_CHECKOUT_OPEN = false;
 

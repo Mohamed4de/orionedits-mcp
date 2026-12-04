@@ -1,8 +1,8 @@
 {
   "name": "orionedits-mcp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
-  "description": "OrionEdits MCP: video editing skills for Claude Code, Claude Desktop, Codex and OpenCode. Hosted on Netlify (Streamable HTTP) or run locally over stdio. Free animated captions (45 styles, English + Arabic); premium skills unlock with a lifetime licence.",
+  "description": "OrionEdits MCP: video editing skills for Claude Code, Claude Desktop, Codex and OpenCode. Hosted on Netlify (Streamable HTTP with OAuth sign-in) or run locally over stdio. Free animated captions (45 styles, English + Arabic); premium skills unlock with a lifetime licence.",
   "type": "module",
   "bin": {
     "orionedits-mcp": "dist/index.js"
@@ -20,6 +20,7 @@
   "license": "SEE LICENSE IN LICENSE.md",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "@netlify/blobs": "^11.1.12",
     "zod": "^4.6.7"
   },
   "devDependencies": {

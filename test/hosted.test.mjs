@@ -1,4 +1,4 @@
-// The hosted (Netlify) mode, driven through the real MCP HTTP client.
+// The hosted (Netlify) mode, driven through the real MCP HTTP client after an OAuth sign-in.
 // fetch is pointed straight at the handler, so no server or network is needed.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,17 +8,18 @@ import { fileURLToPath } from 'node:url';
 import { unzipSync } from 'fflate';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
-import { handleMcpRequest } from '../dist/http.js';
+import { ORIGIN, call, fetchHandler, signIn } from './helpers.mjs';
 import netlifyFunction, { config } from '../netlify/functions/mcp.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const ORIGIN = 'https://orionedits-mcp.example';
 const json = (r) => JSON.parse(r.content[0].text);
 
+let accessToken;
 async function connect(headers = {}) {
+  accessToken ??= (await signIn()).access_token;
   const transport = new StreamableHTTPClientTransport(new URL(`${ORIGIN}/mcp`), {
-    fetch: (url, init) => handleMcpRequest(new Request(url, init)),
-    requestInit: { headers },
+    fetch: fetchHandler,
+    requestInit: { headers: { authorization: `Bearer ${accessToken}`, ...headers } },
   });
   const client = new Client({ name: 'test', version: '1.0.0' });
   await client.connect(transport);
@@ -79,22 +80,25 @@ test('hosted: licence header is read, premium still coming soon', async () => {
   const s = json(await c.callTool({ name: 'license_status', arguments: {} }));
   assert.equal(s.premium, false);
   assert.equal(s.status, 'coming-soon');
+  assert.equal(s.keyReceived, true);
   await c.close();
 });
 
 test('hosted: browsers get the setup page, GET streams are refused, CORS preflight works', async () => {
-  const page = await handleMcpRequest(new Request(`${ORIGIN}/mcp`, { headers: { accept: 'text/html' } }));
+  const page = await call(`${ORIGIN}/mcp`, { headers: { accept: 'text/html' } });
   assert.equal(page.status, 302);
   assert.equal(page.headers.get('location'), `${ORIGIN}/`);
-  const sse = await handleMcpRequest(new Request(`${ORIGIN}/mcp`, { headers: { accept: 'text/event-stream' } }));
+  accessToken ??= (await signIn()).access_token;
+  const sse = await call(`${ORIGIN}/mcp`, { headers: { accept: 'text/event-stream', authorization: `Bearer ${accessToken}` } });
   assert.equal(sse.status, 405);
-  const pre = await handleMcpRequest(new Request(`${ORIGIN}/mcp`, { method: 'OPTIONS' }));
+  const pre = await call(`${ORIGIN}/mcp`, { method: 'OPTIONS' });
   assert.equal(pre.status, 204);
   assert.match(pre.headers.get('access-control-allow-headers') ?? '', /mcp-protocol-version/);
+  assert.match(pre.headers.get('access-control-expose-headers') ?? '', /www-authenticate/);
 });
 
 test('netlify function serves the handler at /mcp', async () => {
-  assert.equal(config.path, '/mcp');
+  assert.ok(config.path.includes('/mcp'));
   const res = await netlifyFunction(new Request(`${ORIGIN}/mcp`, { method: 'OPTIONS' }));
   assert.equal(res.status, 204);
 });

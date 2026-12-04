@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OrionEdits MCP</title>
-<meta name="description" content="Add OrionEdits video editing skills to Claude Code, Claude Desktop, Codex or OpenCode. Free animated captions in 45 styles.">
+<meta name="description" content="Add OrionEdits video editing skills to Claude Code, Claude Desktop, Gemini, Codex or OpenCode. Free animated captions in 45 styles.">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,6 +53,7 @@
   button.copy:hover { border-color: var(--accent); color: var(--accent); }
   button.copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .label { font-size: 12px; font-weight: 600; color: var(--faint); margin-top: 14px; text-transform: uppercase; letter-spacing: .12em; }
+  p code { font: 13px var(--mono); color: var(--ink); background: rgba(255,255,255,.06); padding: 1px 6px; border-radius: 6px; }
   .label code { font: 12px var(--mono); text-transform: none; letter-spacing: 0; color: var(--muted); margin-left: 6px; }
   ul.try { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
   ul.try li { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 14px; color: var(--ink); background: rgba(255,255,255,.02); }
@@ -68,8 +69,8 @@
 <main class="wrap">
   <header>
     <span class="pill"><b>Free</b> 45 caption styles · English and Arabic</span>
-    <h1>OrionEdits for <em>Claude</em></h1>
-    <p class="lede">A hosted MCP server. Nothing to install: add the address below to your AI app and ask for an edit. Renders run on your own computer.</p>
+    <h1>OrionEdits for your <em>AI app</em></h1>
+    <p class="lede">A hosted MCP server, with nothing to install and no account. Add the address below to your AI app, press Allow on the sign-in page it opens once, then ask for an edit. Renders run on your own computer.</p>
     <div class="url">
       <code data-mcp-url>https://orionedits-mcp.netlify.app/mcp</code>
       <button class="copy" type="button" data-copy-from="[data-mcp-url]">Copy</button>
@@ -80,36 +81,49 @@
     <h2 id="claude-code"><span class="n">1</span>Claude Code</h2>
     <p>Run once in a terminal, on macOS, Windows or Linux. It works in every project after that.</p>
     <div class="cmd"><pre data-tpl>claude mcp add --transport http --scope user orionedits {URL}</pre><button class="copy" type="button">Copy</button></div>
+    <p>Then in Claude Code type <code>/mcp</code>, pick <strong style="color:var(--ink)">orionedits</strong> and choose <strong style="color:var(--ink)">Authenticate</strong>. Your browser opens the OrionEdits page: press Allow.</p>
   </section>
 
   <section aria-labelledby="desktop">
     <h2 id="desktop"><span class="n">2</span>Claude Desktop or claude.ai</h2>
-    <p>Settings → Connectors → <strong style="color:var(--ink)">Add custom connector</strong>. Name it OrionEdits and paste the address above.</p>
+    <p>Settings → Connectors → <strong style="color:var(--ink)">Add custom connector</strong>. Name it OrionEdits, paste the address above, press Connect, then Allow.</p>
     <p class="note">Desktop and claude.ai can browse skills and styles, but they have no terminal, so rendering captions needs Claude Code (or another agent with a shell).</p>
   </section>
 
+  <section aria-labelledby="gemini">
+    <h2 id="gemini"><span class="n">3</span>Gemini</h2>
+    <p>Gemini CLI, once in a terminal:</p>
+    <div class="cmd"><pre data-tpl>gemini mcp add --transport http --scope user orionedits {URL}</pre><button class="copy" type="button">Copy</button></div>
+    <p>Then in Gemini CLI type <code>/mcp auth orionedits</code> and press Allow in the browser.</p>
+    <p>Gemini app: add a custom app (MCP server) with the address above. Gemini opens the OrionEdits page: press Allow. Custom apps are not on every Gemini account yet.</p>
+    <p class="note">The Gemini app has no terminal either: it can browse skills and styles, and renders need Gemini CLI or another agent with a shell.</p>
+  </section>
+
   <section aria-labelledby="others">
-    <h2 id="others"><span class="n">3</span>Codex, OpenCode and other MCP apps</h2>
+    <h2 id="others"><span class="n">4</span>Codex, OpenCode and other MCP apps</h2>
     <div class="label">Codex <code>~/.codex/config.toml</code></div>
     <div class="cmd"><pre data-tpl>[mcp_servers.orionedits]
 url = "{URL}"</pre><button class="copy" type="button">Copy</button></div>
+    <p>Then sign in once: <code>codex mcp login orionedits</code></p>
     <div class="label">OpenCode <code>opencode.json</code></div>
     <div class="cmd"><pre data-tpl>"mcp": {
   "orionedits": { "type": "remote", "url": "{URL}" }
 }</pre><button class="copy" type="button">Copy</button></div>
+    <p>OpenCode asks you to sign in the first time (or run <code>opencode mcp auth orionedits</code>).</p>
     <div class="label">Apps that only run local servers</div>
     <div class="cmd"><pre data-tpl>npx -y mcp-remote {URL}</pre><button class="copy" type="button">Copy</button></div>
+    <p>It opens your browser to sign in the first time.</p>
   </section>
 
   <section aria-labelledby="try">
-    <h2 id="try"><span class="n">4</span>Try it in a new chat</h2>
+    <h2 id="try"><span class="n">5</span>Try it in a new chat</h2>
     <ul class="try">
       <li>List the OrionEdits skills<span>37 skills: Captions is free, the rest are Premium ($99 lifetime, opening soon)</span></li>
       <li>Run the OrionEdits doctor<span>Checks Python 3.9+, ffmpeg and Node 18+ on your computer</span></li>
       <li>Caption ~/Desktop/take1.mov in the karaoke style<span>Claude downloads the free skill, then renders next to your file</span></li>
       <li>Install the OrionEdits captions skill<span>Adds /subtle to Claude Code's skills folder</span></li>
     </ul>
-    <p class="note">This server never sees your videos. It hands Claude the exact commands, and Claude runs them on your computer after telling you what they do.</p>
+    <p class="note">This server never sees your videos. It hands your agent the exact commands, and the agent runs them on your computer after telling you what they do. The sign-in only lets your app use these tools: there is no account behind it.</p>
   </section>
 
   <footer>

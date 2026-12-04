@@ -22,7 +22,7 @@ import {
 import { licenseStatus } from './license.js';
 import { agentSkillsDir, type AgentId } from './paths.js';
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.2.0';
 
 export interface ServerContext {
   /**
@@ -32,7 +32,7 @@ export interface ServerContext {
   mode: 'local' | 'hosted';
   /** hosted: the public origin that serves /packs/<skill>.zip */
   origin?: string;
-  /** Premium licence key (env on local, request header on hosted). */
+  /** Premium licence key: ORIONEDITS_LICENSE_KEY locally; hosted, the key typed at sign-in or an x-orionedits-license header. */
   licenseKey?: string;
 }
 
@@ -349,7 +349,7 @@ export function createServer(ctx: ServerContext): McpServer {
       const status = await licenseStatus(c.premiumPrice, c.waitlistUrl, ctx.licenseKey);
       const free = c.skills.filter((s) => s.tier === 'free').map((s) => s.name);
       const premium = c.skills.filter((s) => s.tier === 'premium').length;
-      return text({ ...status, freeSkills: free, premiumSkills: premium, price: `${c.premiumPrice} lifetime` });
+      return text({ ...status, keyReceived: Boolean(ctx.licenseKey), freeSkills: free, premiumSkills: premium, price: `${c.premiumPrice} lifetime` });
     }
   );
 
